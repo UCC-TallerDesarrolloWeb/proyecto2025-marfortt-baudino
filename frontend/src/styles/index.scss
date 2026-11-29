@@ -17,6 +17,7 @@
   --borde: #e2e8e4;
   --borde-fuerte: #cbd5d0;
   --verde-suave: #e8f5e9;
+  --error-fondo: #fff8f8;
 }
 
 // Modo oscuro: lo activa el atributo data-tema="oscuro" en <html> (ver hooks/useTema.js)
@@ -29,6 +30,7 @@
   --borde: #2f3b36;
   --borde-fuerte: #42514a;
   --verde-suave: #1f3a26;
+  --error-fondo: #3a1f1f;
 }
 
 // ---------- Variables SCSS ----------
@@ -95,6 +97,7 @@ select {
   font-family: $fuente;
   font-size: 1rem; // 16px evita que el celular haga zoom al tocar el campo
   background: $superficie;
+  color: $texto; // sin esto, en modo oscuro el texto del campo queda negro
 
   &:focus {
     outline: 2px solid $verde-claro;
@@ -103,7 +106,7 @@ select {
 
   &[aria-invalid='true'] {
     border-color: $error;
-    background: #fff8f8;
+    background: var(--error-fondo);
   }
 }
 
